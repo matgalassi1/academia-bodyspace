@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2750%27/%3E%3Cpath d=%27M30 22h18v62L30 58z%27 fill=%27%23e3121c%27/%3E%3Cpath d=%27M52 22h18v36L52 84z%27 fill=%27%23fff%27/%3E%3C/svg%3E">
 <title>Academia Body Space | Itapevi - SP</title>
-<meta name="description" content="Academia Body Space em Itapevi - SP. Musculação para todas as idades, área de cardio e treino funcional.">
+<meta name="description" content="Academia Body Space em Itapevi - SP. Musculação a partir dos 12 anos, área de cardio e treino funcional.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
@@ -245,6 +245,32 @@ footer .soc a:hover{color:var(--txt)}
 .wa-float svg{width:30px;height:30px;fill:#fff}
 @keyframes wa{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}50%{box-shadow:0 0 0 14px rgba(37,211,102,0)}}
 
+/* Idade mínima */
+.age-note{margin-top:20px;display:grid;grid-template-columns:auto 1fr 1.2fr;gap:32px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:22px;padding:30px 34px}
+.age-badge{position:relative;width:120px;height:120px}
+.age-badge svg{width:100%;height:100%}
+.age-badge b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:46px;line-height:1}
+.age-badge sup{font-size:.48em;color:var(--acc);align-self:flex-start;margin-top:32%;line-height:1}
+.age-ring{stroke-dasharray:340;stroke-dashoffset:340;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1) .3s}
+.age-note.in .age-ring{stroke-dashoffset:0}
+.age-note.in .age-badge b{animation:agepop .6s cubic-bezier(.2,1.6,.4,1) .9s both}
+@keyframes agepop{from{transform:scale(.4);opacity:0}}
+.age-txt small{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--acc2)}
+.age-txt h3{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:30px;text-transform:uppercase;margin:4px 0 6px}
+.age-txt p,.age-rule p{color:var(--mut)}
+.age-txt strong,.age-rule strong{color:var(--txt)}
+.age-scale{display:flex;height:12px;border-radius:6px;overflow:hidden;background:#26262d}
+.age-scale .seg{display:block;height:100%;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.age-scale .minor{background:repeating-linear-gradient(-45deg,#ffb21a 0 6px,#d48f00 6px 12px);animation:stripes 1s linear infinite}
+.age-scale .ok{background:#30d158}
+@keyframes stripes{to{background-position:17px 0}}
+.age-note.in .age-scale .minor{width:40%;transition-delay:.6s}
+.age-note.in .age-scale .ok{width:60.5%;transition-delay:1.4s}
+.age-labels{display:flex;justify-content:space-between;font-family:Anton,Impact,sans-serif;font-size:15px;color:var(--mut);margin:6px 0 12px}
+.age-labels span:nth-child(2){margin-left:calc(40% - 30px);margin-right:auto}
+@media(max-width:900px){.age-note{grid-template-columns:auto minmax(0,1fr);gap:22px}.age-rule{grid-column:1/-1}}
+@media(max-width:600px){.age-note{grid-template-columns:minmax(0,1fr);padding:24px}.age-badge{width:96px;height:96px}.age-badge b{font-size:38px}}
+
 /* ---- Ajustes para celular ---- */
 html,body{overflow-x:hidden;max-width:100%}
 @supports (overflow:clip){html,body{overflow-x:clip}}
@@ -341,7 +367,7 @@ html,body{overflow-x:hidden;max-width:100%}
         <span class="line"><span class="stroke">academia</span></span>
         <span class="line"><span>da <span class="acc">região</span></span></span>
       </h1>
-      <p class="lead">Musculação para todas as idades, área de cardio e treino funcional num só espaço. Venha treinar na Body Space.</p>
+      <p class="lead">Musculação a partir dos 12 anos, área de cardio e treino funcional num só espaço. Venha treinar na Body Space.</p>
       <div class="cta">
         <a class="btn" href="https://api.whatsapp.com/send/?phone=5511992818974" target="_blank" rel="noopener">Fale no WhatsApp →</a>
         <a class="btn ghost" href="#modalidades">Ver modalidades</a>
@@ -388,7 +414,7 @@ html,body{overflow-x:hidden;max-width:100%}
     <div class="stats reveal" id="stats">
       <div class="stat"><b data-count="6305">0</b><span>seguidores no Instagram</span></div>
       <div class="stat"><b data-count="3">0</b><span>áreas de treino</span></div>
-      <div class="stat"><b>Todas</b><span>as idades são bem-vindas</span></div>
+      <div class="stat"><b>12+</b><span>idade mínima para treinar</span></div>
       <div class="stat"><b data-count="1">0</b><span>app para acompanhar seus treinos</span></div>
     </div>
   </div>
@@ -401,7 +427,7 @@ html,body{overflow-x:hidden;max-width:100%}
         <div class="num">01 — Modalidades</div>
         <h2 class="display">Treine do <span class="acc">seu jeito</span></h2>
       </div>
-      <p>Do iniciante ao avançado, da terceira idade à juventude: monte sua rotina com orientação da equipe Body Space.</p>
+      <p>Do iniciante ao avançado, dos 12 anos à terceira idade: monte sua rotina com orientação da equipe Body Space.</p>
     </div>
 
     <div class="mods">
@@ -416,8 +442,8 @@ html,body{overflow-x:hidden;max-width:100%}
           <rect x="50" y="42" width="30" height="8" rx="3" fill="#ff5a61"/>
         </svg>
         <h3>Musculação</h3>
-        <p>O coração da Body Space. Racks, barras, halteres e máquinas para hipertrofia, força, emagrecimento e saúde, para todas as idades.</p>
-        <div class="tag">Carro-chefe · todas as idades</div>
+        <p>O coração da Body Space. Racks, barras, halteres e máquinas para hipertrofia, força, emagrecimento e saúde, a partir dos 12 anos.</p>
+        <div class="tag">Carro-chefe · a partir de 12 anos</div>
       </article>
 
       <article class="mod reveal">
@@ -600,6 +626,28 @@ html,body{overflow-x:hidden;max-width:100%}
         <div class="phone" aria-hidden="true"><i></i><i></i><div class="prog"></div><i></i><i></i><i></i></div>
       </div>
     </div>
+
+    <div class="age-note reveal" id="idade">
+      <div class="age-badge" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="54" fill="none" stroke="#26262d" stroke-width="6"/>
+          <circle class="age-ring" cx="60" cy="60" r="54" fill="none" stroke="#e3121c" stroke-width="6" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+        </svg>
+        <b>12<sup>+</sup></b>
+      </div>
+      <div class="age-txt">
+        <small>Idade mínima</small>
+        <h3>A partir de 12 anos</h3>
+        <p>A idade mínima para treinar na Body Space é <strong>12 anos</strong>.</p>
+      </div>
+      <div class="age-rule">
+        <div class="age-scale" aria-hidden="true">
+          <span class="seg minor"></span><span class="seg ok"></span>
+        </div>
+        <div class="age-labels"><span>12</span><span>15</span><span>16+</span></div>
+        <p><strong>De 12 a 15 anos:</strong> o aluno precisa treinar acompanhado de um responsável.<br><strong>A partir de 16 anos:</strong> treino livre.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -711,7 +759,7 @@ html,body{overflow-x:hidden;max-width:100%}
 
 <script>
 // Marquee
-const words=["Musculação","Cardio","Funcional","Todas as idades","Itapevi","Body Space","Força","Saúde"];
+const words=["Musculação","Cardio","Funcional","A partir de 12 anos","Itapevi","Body Space","Força","Saúde"];
 for(const id of["mq1","mq2"]){const el=document.getElementById(id);const html=words.map(w=>`<span>${w}</span>`).join("");el.innerHTML=html+html;}
 
 // Nav background
