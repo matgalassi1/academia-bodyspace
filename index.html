@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2750%27/%3E%3Cpath d=%27M30 22h18v62L30 58z%27 fill=%27%23e3121c%27/%3E%3Cpath d=%27M52 22h18v36L52 84z%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<title>Academia Body Space | Itapevi - SP</title>
+<meta name="description" content="Academia Body Space em Itapevi - SP. Musculação para todas as idades, área de cardio e treino funcional.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0b0d; --bg2:#141418; --line:#26262d; --txt:#f3f3f1; --mut:#9a9aa3;
+  --acc:#e3121c; --acc2:#ff5a61; --red-dk:#7a0a10;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.display{font-family:Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;line-height:.92}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.acc{color:var(--acc)}
+
+/* NAV */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,backdrop-filter .3s}
+nav.solid{background:rgba(11,11,13,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Anton,Impact,sans-serif;font-size:24px;letter-spacing:.03em}
+.logo svg{width:62px;height:36px}
+.wordmark{font-style:italic;display:inline-block;transform:skewX(-8deg);color:#fff}
+.wordmark b{color:var(--acc);font-weight:400}
+.links{display:flex;gap:28px;font-size:14px;font-weight:500;color:var(--mut)}
+.links a:hover{color:var(--txt)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:#fff;font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;padding:14px 22px;border-radius:999px;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px var(--acc)}
+.btn.ghost{background:transparent;border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--txt);box-shadow:none}
+@media(max-width:1000px){.links{display:none}}
+.logo,.btn{white-space:nowrap}
+
+/* HERO */
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden;padding-top:72px}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .glow{position:absolute;width:720px;height:720px;border-radius:50%;background:radial-gradient(circle,rgba(227,18,28,.32),transparent 65%);right:-160px;top:-120px;filter:blur(10px);animation:float 9s ease-in-out infinite}
+@keyframes float{50%{transform:translate(-40px,40px) scale(1.08)}}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;width:100%}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--acc2);margin-bottom:22px}
+.kicker i{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 var(--acc);animation:ping 1.6s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 12px transparent}100%{box-shadow:0 0 0 0 transparent}}
+h1.display{font-size:clamp(64px,11vw,150px)}
+h1 .line{display:block;overflow:hidden}
+h1 .line span{display:inline-block;transform:translateY(110%);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+h1 .line:nth-child(2) span{animation-delay:.12s}
+h1 .line:nth-child(3) span{animation-delay:.24s}
+@keyframes rise{to{transform:none}}
+.stroke{-webkit-text-stroke:2px var(--txt);color:transparent}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mut);max-width:520px;margin:26px 0 34px;opacity:0;animation:fade .8s .6s forwards}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fade .8s .8s forwards}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* Animated barbell */
+.bar-stage{position:relative;aspect-ratio:1;max-width:460px;justify-self:center;width:100%}
+.bar-stage svg{width:100%;height:100%;overflow:visible}
+.ring{fill:none;stroke:var(--line);stroke-width:1}
+.ring.r2{stroke-dasharray:4 10;animation:spin 40s linear infinite;transform-origin:230px 230px}
+.ring.r3{stroke:var(--acc);stroke-width:2;stroke-dasharray:120 1200;animation:spin 6s linear infinite;transform-origin:230px 230px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lift{animation:lift 2.6s cubic-bezier(.5,0,.3,1) infinite;transform-origin:230px 230px}
+@keyframes lift{0%,100%{transform:translateY(28px)}45%,60%{transform:translateY(-58px)}}
+.bend{animation:bend 2.6s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes bend{0%,100%{d:path("M20 230 Q230 230 440 230")}10%{d:path("M20 240 Q230 214 440 240")}50%{d:path("M20 225 Q230 236 440 225")}}
+.plate{animation:plate 2.6s ease-in-out infinite}
+.plate:nth-of-type(4),.plate:nth-of-type(8){animation-delay:.08s}.plate:nth-of-type(3),.plate:nth-of-type(7){animation-delay:.16s}.plate:nth-of-type(2),.plate:nth-of-type(6){animation-delay:.24s}.plate:nth-of-type(1),.plate:nth-of-type(5){animation-delay:.32s}
+@keyframes plate{40%,55%{fill:#ff2a33;filter:drop-shadow(0 0 10px rgba(227,18,28,.8))}}
+.shield{filter:drop-shadow(0 10px 30px rgba(227,18,28,.45))}
+.hero-word{font-family:Anton,Impact,sans-serif;font-size:46px;font-style:italic;letter-spacing:.04em}
+.final-mark{width:min(320px,70vw);height:auto;aspect-ratio:240/140;margin-bottom:24px;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06);filter:drop-shadow(0 0 30px rgba(227,18,28,.6))}}
+.shadow{animation:shadow 2.6s cubic-bezier(.5,0,.3,1) infinite;transform-origin:230px 380px}
+@keyframes shadow{0%,100%{transform:scaleX(1);opacity:.5}45%,60%{transform:scaleX(.6);opacity:.18}}
+.rep{font-family:Anton,Impact,sans-serif;font-size:20px;fill:var(--acc2);letter-spacing:.1em}
+
+/* Marquee */
+.marquee{border-block:1px solid var(--line);background:var(--acc);color:#111;overflow:hidden;white-space:nowrap;transform:rotate(-2deg);margin:40px -20px}
+.marquee .track{display:inline-flex;gap:40px;padding:16px 0;animation:mq 28s linear infinite;font-family:Anton,Impact,sans-serif;font-size:34px;text-transform:uppercase}
+.marquee .track span{display:inline-flex;align-items:center;gap:40px}
+.marquee .track span::after{content:"✦";font-size:24px}
+.marquee.rev{background:transparent;color:var(--txt);transform:rotate(1.5deg);margin-top:-36px}
+.marquee.rev .track{animation-direction:reverse;-webkit-text-stroke:1px var(--txt);color:transparent}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* Sections */
+section{padding:120px 0;position:relative}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:56px;flex-wrap:wrap}
+.sec-head .num{font-family:Anton,Impact,sans-serif;color:var(--acc);font-size:16px;letter-spacing:.2em}
+h2.display{font-size:clamp(44px,6.5vw,88px)}
+.sec-head p{color:var(--mut);max-width:420px}
+
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.stat{padding:36px 28px;border-right:1px solid var(--line);position:relative}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:Anton,Impact,sans-serif;font-size:clamp(44px,5vw,64px);line-height:1}
+.stat span{color:var(--mut);font-size:14px}
+.stat::before{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--acc);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.stats.in .stat::before{width:100%}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+/* Modalidades */
+.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:900px){.mods{grid-template-columns:1fr}}
+.mod{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:34px 30px 30px;position:relative;overflow:hidden;transition:transform .4s,border-color .4s;min-height:360px;display:flex;flex-direction:column}
+.mod:hover{transform:translateY(-8px);border-color:var(--acc)}
+.mod::after{content:"";position:absolute;inset:auto -40% -60% -40%;height:80%;background:radial-gradient(ellipse,rgba(227,18,28,.25),transparent 60%);opacity:0;transition:opacity .4s}
+.mod:hover::after{opacity:1}
+.mod .ico{width:92px;height:92px;margin-bottom:28px}
+.mod h3{font-family:Anton,Impact,sans-serif;font-size:34px;text-transform:uppercase;line-height:1;margin-bottom:12px}
+.mod p{color:var(--mut);font-size:15px;flex:1}
+.mod .tag{margin-top:22px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acc2)}
+.mod.feat{background:linear-gradient(160deg,#3a070b,var(--bg2) 60%)}
+
+/* icon motion */
+.ico .db{animation:curl 1.8s ease-in-out infinite;transform-origin:30px 70px}
+@keyframes curl{50%{transform:rotate(-55deg)}}
+.ico .ekg{stroke-dasharray:220;stroke-dashoffset:220;animation:ekg 2s linear infinite}
+@keyframes ekg{to{stroke-dashoffset:-220}}
+.ico .heart{animation:beat 1s ease-in-out infinite;transform-origin:46px 46px}
+@keyframes beat{15%{transform:scale(1.12)}30%{transform:scale(1)}45%{transform:scale(1.08)}}
+.ico .bag{animation:swing 1.6s ease-in-out infinite;transform-origin:46px 4px}
+@keyframes swing{0%,100%{transform:rotate(0)}20%{transform:rotate(14deg)}55%{transform:rotate(-6deg)}}
+.ico .hit{opacity:0;animation:hit 1.6s ease-out infinite}
+@keyframes hit{12%{opacity:1;transform:scale(1)}30%{opacity:0;transform:scale(1.6)}100%{opacity:0}}
+
+/* Estrutura */
+.struct{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+@media(max-width:900px){.struct{grid-template-columns:1fr}}
+.feat-list{list-style:none;display:grid;gap:4px}
+.feat-list li{display:flex;gap:18px;align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--line)}
+.feat-list li:first-child{border-top:1px solid var(--line)}
+.feat-list .n{font-family:Anton,Impact,sans-serif;color:var(--acc);font-size:18px;min-width:34px}
+.feat-list h4{font-size:18px;margin-bottom:4px}
+.feat-list p{color:var(--mut);font-size:15px}
+.floor{background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:24px;aspect-ratio:1.05}
+.floor svg{width:100%;height:100%}
+.zone{fill:#1c1c22;stroke:#2f2f38;stroke-width:1.5;transition:fill .3s}
+.zone.on{fill:#45080d;stroke:var(--acc)}
+.zlabel{font-family:Inter,system-ui,sans-serif;font-weight:800;font-size:13px;fill:#d8d8d8;letter-spacing:.08em;text-transform:uppercase}
+.zart{opacity:.5;transition:opacity .4s}
+.zart.on{opacity:1}
+.zbar{animation:zbar 2.4s ease-in-out infinite}
+@keyframes zbar{50%{transform:translateY(-40px)}}
+.belt{stroke-dasharray:6 6;animation:belt .45s linear infinite}
+@keyframes belt{to{stroke-dashoffset:12}}
+.leg{animation:leg .45s ease-in-out infinite alternate}
+.leg.b{animation-direction:alternate-reverse}
+@keyframes leg{from{transform:rotate(30deg)}to{transform:rotate(-30deg)}}
+.blink{animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.3}}
+.zbag{animation:swing 1.6s ease-in-out infinite}
+.zprog{transform-box:fill-box;transform-origin:left;animation:zprog 3s ease-in-out infinite}
+@keyframes zprog{0%{transform:scaleX(0)}70%,100%{transform:scaleX(1)}}
+.znote{animation:znote 3s ease-in-out infinite}
+@keyframes znote{0%,15%{opacity:0;transform:translateX(-12px)}30%,80%{opacity:1;transform:none}100%{opacity:0}}
+
+/* Localização */
+.loc-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:20px}
+@media(max-width:900px){.loc-grid{grid-template-columns:1fr}}
+.loc-card{background:linear-gradient(160deg,#3a070b,var(--bg2) 70%);border:1px solid var(--line);border-radius:22px;padding:34px;display:flex;flex-direction:column;gap:18px}
+.pin{width:120px;height:120px}
+.pin .drop{animation:drop 2s cubic-bezier(.3,0,.3,1) infinite}
+@keyframes drop{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}}
+.pin .rip{fill:none;stroke:var(--acc);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:rip 2s ease-out infinite}
+.pin .rip.r2{animation-delay:1s}
+@keyframes rip{from{transform:scale(.3);opacity:1}to{transform:scale(1.6);opacity:0}}
+.loc-card small{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--acc2)}
+.loc-card strong{font-size:24px;line-height:1.25;display:block}
+.loc-card .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto}
+.map-wrap{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);min-height:420px;background:#141418}
+.map-wrap .fallback{position:absolute;inset:0;width:100%;height:100%}
+.map-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(1) invert(.92) contrast(.9)}
+
+/* Horários */
+.hours{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+@media(max-width:900px){.hours{grid-template-columns:1fr}}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:34px}
+.clock{display:flex;align-items:center;gap:28px}
+.clock svg{width:140px;height:140px;flex:none}
+.hand{transform-origin:70px 70px}
+.open-badge{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:8px 14px;border-radius:999px;background:rgba(48,209,88,.12);color:#30d158;margin-bottom:12px}
+.open-badge i{width:8px;height:8px;border-radius:50%;background:currentColor;animation:ping 1.6s infinite;box-shadow:0 0 0 0 currentColor}
+.open-badge.off{background:rgba(227,18,28,.14);color:#ff5a61}
+.sched{list-style:none;margin-top:16px;display:grid;gap:10px}
+.sched li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 18px;border-radius:14px;background:#1c1c22;border:1px solid var(--line);transition:background .4s,border-color .4s,transform .4s}
+.sched li b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:20px;text-transform:uppercase;letter-spacing:.02em}
+.sched li span{font-weight:700;color:var(--acc2);margin-left:auto}
+.sched li.closed span{color:var(--mut)}
+.sched li.today{background:#f3f3f1;border-color:#f3f3f1;color:#111;transform:scale(1.02)}
+.sched li.today span{color:var(--acc)}
+.sched li.today::after{content:"HOJE";font-size:11px;font-weight:800;letter-spacing:.14em;background:var(--acc);color:#fff;padding:3px 8px;border-radius:999px;order:-1}
+.sched li.today b{order:-2}
+.card h3{font-family:Anton,Impact,sans-serif;font-size:30px;text-transform:uppercase;margin-bottom:8px}
+.card p{color:var(--mut)}
+.app-card{background:linear-gradient(140deg,var(--acc),#6e0a10);color:#fff;border:0;position:relative;overflow:hidden}
+.app-card p{color:rgba(255,255,255,.85)}
+.phone{position:absolute;right:-14px;bottom:-40px;width:150px;height:260px;border:3px solid rgba(255,255,255,.85);border-radius:28px;padding:14px;transform:rotate(-12deg);animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:rotate(-8deg) translateY(-12px)}}
+.phone i{display:block;height:10px;border-radius:5px;background:rgba(255,255,255,.55);margin-bottom:10px}
+.phone i:nth-child(1){width:60%;background:#fff}
+.phone i:nth-child(3){width:80%}
+.phone i:nth-child(5){width:45%}
+.phone .prog{height:46px;border-radius:10px;background:rgba(0,0,0,.2);position:relative;overflow:hidden;margin:16px 0}
+.phone .prog::after{content:"";position:absolute;inset:0 auto 0 0;width:0;background:#fff;animation:fill 3s ease-in-out infinite}
+@keyframes fill{60%,100%{width:100%}}
+
+/* Contato */
+.contact{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:900px){.contact{grid-template-columns:1fr}}
+.cbox{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:30px;transition:border-color .3s,transform .3s;display:block}
+.cbox:hover{border-color:var(--acc);transform:translateY(-4px)}
+.cbox small{display:block;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--acc2);margin-bottom:10px}
+.cbox strong{font-size:19px;display:block;word-break:break-word}
+.cbox span{color:var(--mut);font-size:14px}
+.map{margin-top:20px;border-radius:22px;overflow:hidden;border:1px solid var(--line);height:360px;filter:grayscale(1) invert(.92) contrast(.9)}
+.map iframe{width:100%;height:100%;border:0}
+
+/* Final CTA */
+.final{text-align:center;padding:140px 0;overflow:hidden}
+.final h2{font-size:clamp(56px,10vw,140px)}
+.final .wave{display:inline-block;animation:wave 2.4s ease-in-out infinite}
+.final .wave:nth-child(2){animation-delay:.1s}.final .wave:nth-child(3){animation-delay:.2s}.final .wave:nth-child(4){animation-delay:.3s}.final .wave:nth-child(5){animation-delay:.4s}.final .wave:nth-child(6){animation-delay:.5s}.final .wave:nth-child(7){animation-delay:.6s}
+@keyframes wave{0%,60%,100%{transform:none}30%{transform:translateY(-18px);color:var(--acc)}}
+.final p{color:var(--mut);margin:20px auto 36px;max-width:480px}
+
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer .soc{display:flex;gap:18px}
+footer .soc a:hover{color:var(--txt)}
+
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px -6px rgba(37,211,102,.6);animation:wa 2.5s infinite}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+@keyframes wa{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}50%{box-shadow:0 0 0 14px rgba(37,211,102,0)}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- Logo Body Space (recriação vetorial) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="bs-mark" viewBox="0 0 240 140">
+      <rect x="4" y="65" width="232" height="10" rx="2" fill="#e3121c"/>
+      <g fill="#e3121c">
+        <rect x="10" y="56" width="9" height="28" rx="2"/>
+        <rect x="23" y="47" width="10" height="46" rx="2"/>
+        <rect x="37" y="38" width="10" height="64" rx="2"/>
+        <rect x="51" y="29" width="10" height="82" rx="2"/>
+        <rect x="221" y="56" width="9" height="28" rx="2"/>
+        <rect x="207" y="47" width="10" height="46" rx="2"/>
+        <rect x="193" y="38" width="10" height="64" rx="2"/>
+        <rect x="179" y="29" width="10" height="82" rx="2"/>
+      </g>
+      <path d="M78 10H118V128L78 76Z" fill="#e3121c"/>
+      <path d="M122 10H162V76L122 128Z" fill="#fff"/>
+      <text x="99" y="80" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="62" fill="#0b0b0d" transform="skewX(-8)" style="transform-box:fill-box;transform-origin:center">B</text>
+      <text x="141" y="80" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="62" fill="#e3121c" transform="skewX(-8)" style="transform-box:fill-box;transform-origin:center">S</text>
+    </symbol>
+  </defs>
+</svg>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Body Space">
+      <svg aria-hidden="true"><use href="#bs-mark"/></svg>
+      <span class="wordmark"><b>BODY</b> SPACE</span>
+    </a>
+    <div class="links">
+      <a href="#modalidades">Modalidades</a>
+      <a href="#estrutura">Estrutura</a>
+      <a href="#horarios">Horários</a>
+      <a href="#contato">Contato</a>
+      <a href="#localizacao">Localização</a>
+    </div>
+    <a class="btn" href="https://api.whatsapp.com/send/?phone=5511992818974" target="_blank" rel="noopener">Agende uma aula</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="glow"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kicker"><i></i>Itapevi · SP</div>
+      <h1 class="display">
+        <span class="line"><span>A melhor</span></span>
+        <span class="line"><span class="stroke">academia</span></span>
+        <span class="line"><span>da <span class="acc">região</span></span></span>
+      </h1>
+      <p class="lead">Musculação para todas as idades, área de cardio e treino funcional num só espaço. Venha treinar na Body Space.</p>
+      <div class="cta">
+        <a class="btn" href="https://api.whatsapp.com/send/?phone=5511992818974" target="_blank" rel="noopener">Fale no WhatsApp →</a>
+        <a class="btn ghost" href="#modalidades">Ver modalidades</a>
+      </div>
+    </div>
+
+    <div class="bar-stage" aria-hidden="true">
+      <svg viewBox="0 0 460 460">
+        <circle class="ring" cx="230" cy="230" r="220"/>
+        <circle class="ring r2" cx="230" cy="230" r="190"/>
+        <circle class="ring r3" cx="230" cy="230" r="205"/>
+        <ellipse class="shadow" cx="230" cy="380" rx="170" ry="10" fill="#000"/>
+        <g class="lift">
+          <path class="bend" d="M20 230 Q230 230 440 230" stroke="#e3121c" stroke-width="12" fill="none" stroke-linecap="round"/>
+          <g fill="#e3121c">
+            <rect class="plate" x="30" y="196" width="16" height="68" rx="3"/>
+            <rect class="plate" x="54" y="174" width="18" height="112" rx="3"/>
+            <rect class="plate" x="80" y="152" width="18" height="156" rx="3"/>
+            <rect class="plate" x="106" y="130" width="18" height="200" rx="3"/>
+            <rect class="plate" x="414" y="196" width="16" height="68" rx="3"/>
+            <rect class="plate" x="388" y="174" width="18" height="112" rx="3"/>
+            <rect class="plate" x="362" y="152" width="18" height="156" rx="3"/>
+            <rect class="plate" x="336" y="130" width="18" height="200" rx="3"/>
+          </g>
+          <g class="shield">
+            <path d="M150 120H226V340L150 248Z" fill="#e3121c"/>
+            <path d="M234 120H310V248L234 340Z" fill="#fff"/>
+            <text x="190" y="250" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="118" fill="#0b0b0d">B</text>
+            <text x="270" y="250" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="118" fill="#e3121c">S</text>
+          </g>
+        </g>
+        <text class="rep" x="230" y="36" text-anchor="middle" id="repTxt">REP 01</text>
+        <text class="hero-word" x="230" y="440" text-anchor="middle"><tspan fill="#e3121c">BODY</tspan> <tspan fill="#fff">SPACE</tspan></text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="marquee"><div class="track" id="mq1"></div></div>
+<div class="marquee rev"><div class="track" id="mq2"></div></div>
+
+<section id="numeros">
+  <div class="wrap">
+    <div class="stats reveal" id="stats">
+      <div class="stat"><b data-count="6305">0</b><span>seguidores no Instagram</span></div>
+      <div class="stat"><b data-count="3">0</b><span>áreas de treino</span></div>
+      <div class="stat"><b>Todas</b><span>as idades são bem-vindas</span></div>
+      <div class="stat"><b data-count="1">0</b><span>app para acompanhar seus treinos</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="modalidades" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="num">01 — Modalidades</div>
+        <h2 class="display">Treine do <span class="acc">seu jeito</span></h2>
+      </div>
+      <p>Do iniciante ao avançado, da terceira idade à juventude: monte sua rotina com orientação da equipe Body Space.</p>
+    </div>
+
+    <div class="mods">
+      <article class="mod feat reveal">
+        <svg class="ico" viewBox="0 0 92 92" aria-hidden="true">
+          <circle cx="46" cy="46" r="44" fill="none" stroke="#e3121c" stroke-opacity=".3"/>
+          <g class="db">
+            <rect x="26" y="20" width="8" height="52" rx="3" fill="#cfcfd4"/>
+            <rect x="18" y="16" width="24" height="10" rx="3" fill="#e3121c"/>
+            <rect x="18" y="66" width="24" height="10" rx="3" fill="#e3121c"/>
+          </g>
+          <rect x="50" y="42" width="30" height="8" rx="3" fill="#ff5a61"/>
+        </svg>
+        <h3>Musculação</h3>
+        <p>O coração da Body Space. Racks, barras, halteres e máquinas para hipertrofia, força, emagrecimento e saúde, para todas as idades.</p>
+        <div class="tag">Carro-chefe · todas as idades</div>
+      </article>
+
+      <article class="mod reveal">
+        <svg class="ico" viewBox="0 0 92 92" aria-hidden="true">
+          <g class="heart"><path d="M46 74 18 46a15 15 0 0 1 28-14 15 15 0 0 1 28 14Z" fill="#e3121c" fill-opacity=".18" stroke="#e3121c" stroke-width="2"/></g>
+          <path class="ekg" d="M4 50h22l6-14 8 28 7-20 5 6h36" fill="none" stroke="#ff5a61" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h3>Cardio</h3>
+        <p>Área de esteiras e aeróbicos para aquecer, ganhar condicionamento e acelerar a queima calórica junto com o treino de força.</p>
+        <div class="tag">Condicionamento · queima</div>
+      </article>
+
+      <article class="mod reveal">
+        <svg class="ico" viewBox="0 0 92 92" aria-hidden="true">
+          <line x1="46" y1="0" x2="46" y2="10" stroke="#888" stroke-width="2"/>
+          <g class="bag">
+            <line x1="46" y1="4" x2="46" y2="20" stroke="#888" stroke-width="2"/>
+            <rect x="32" y="20" width="28" height="58" rx="12" fill="#e3121c"/>
+            <rect x="32" y="34" width="28" height="5" fill="#0b0b0d" opacity=".35"/>
+            <rect x="32" y="62" width="28" height="5" fill="#0b0b0d" opacity=".35"/>
+          </g>
+          <g class="hit" style="transform-origin:24px 48px">
+            <path d="M14 48h8M16 38l6 5M16 58l6-5" stroke="#ff5a61" stroke-width="3" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <h3>Funcional &amp; Saco de pancada</h3>
+        <p>Espaço com saco de pancada para treinos intensos, explosão e gasto calórico alto, um complemento perfeito à musculação.</p>
+        <div class="tag">Intensidade · explosão</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="estrutura">
+  <div class="wrap struct">
+    <div class="reveal">
+      <div class="num" style="font-family:Anton,Impact,sans-serif;color:var(--acc);letter-spacing:.2em">02 — Estrutura</div>
+      <h2 class="display" style="margin:10px 0 34px">Espaço feito<br>para <span class="acc">evoluir</span></h2>
+      <ul class="feat-list" id="featList">
+        <li data-zone="z1"><span class="n">01</span><div><h4>Área de musculação</h4><p>Racks, barras olímpicas, anilhas e halteres para treinos livres.</p></div></li>
+        <li data-zone="z2"><span class="n">02</span><div><h4>Cardio</h4><p>Esteiras para aquecimento, aeróbico e condicionamento.</p></div></li>
+        <li data-zone="z3"><span class="n">03</span><div><h4>Saco de pancada</h4><p>Canto de luta e funcional para treinos de alta intensidade.</p></div></li>
+        <li data-zone="z4"><span class="n">04</span><div><h4>App de treino</h4><p>Acompanhe sua ficha e evolução direto pelo celular.</p></div></li>
+      </ul>
+    </div>
+    <div class="floor reveal" aria-hidden="true">
+      <svg viewBox="0 0 400 380" id="floorSvg">
+        <rect class="zone" id="z1" x="10" y="10" width="230" height="220" rx="14"/>
+        <rect class="zone" id="z2" x="250" y="10" width="140" height="220" rx="14"/>
+        <rect class="zone" id="z3" x="10" y="240" width="190" height="130" rx="14"/>
+        <rect class="zone" id="z4" x="210" y="240" width="180" height="130" rx="14"/>
+        <!-- MUSCULAÇÃO: rack com barra, banco e suporte de halteres -->
+        <g class="zart" data-z="z1">
+          <g fill="#5a5a66">
+            <rect x="34" y="34" width="6" height="160" rx="2"/><rect x="114" y="34" width="6" height="160" rx="2"/>
+            <rect x="34" y="34" width="86" height="6" rx="2"/><rect x="26" y="190" width="102" height="6" rx="2"/>
+            <rect x="40" y="130" width="8" height="4"/><rect x="106" y="130" width="8" height="4"/>
+          </g>
+          <g class="zbar">
+            <rect x="18" y="122" width="118" height="4" rx="2" fill="#c9c9d1"/>
+            <rect x="22" y="106" width="9" height="36" rx="2" fill="#e3121c"/><rect x="32" y="112" width="5" height="24" rx="1" fill="#9a0c14"/>
+            <rect x="123" y="106" width="9" height="36" rx="2" fill="#e3121c"/><rect x="117" y="112" width="5" height="24" rx="1" fill="#9a0c14"/>
+          </g>
+          <!-- suporte de halteres -->
+          <rect x="146" y="72" width="76" height="4" rx="2" fill="#5a5a66"/>
+          <rect x="150" y="76" width="4" height="40" fill="#5a5a66"/><rect x="214" y="76" width="4" height="40" fill="#5a5a66"/>
+          <g fill="#e3121c">
+            <rect x="152" y="58" width="5" height="13" rx="1"/><rect x="157" y="63" width="10" height="3" fill="#c9c9d1"/><rect x="167" y="58" width="5" height="13" rx="1"/>
+            <rect x="176" y="58" width="5" height="13" rx="1"/><rect x="181" y="63" width="10" height="3" fill="#c9c9d1"/><rect x="191" y="58" width="5" height="13" rx="1"/>
+            <rect x="200" y="58" width="5" height="13" rx="1"/><rect x="205" y="63" width="10" height="3" fill="#c9c9d1"/><rect x="215" y="58" width="5" height="13" rx="1"/>
+          </g>
+          <!-- banco -->
+          <rect x="144" y="156" width="80" height="10" rx="4" fill="#7a7a86"/>
+          <rect x="152" y="166" width="5" height="26" fill="#5a5a66"/><rect x="212" y="166" width="5" height="26" fill="#5a5a66"/>
+          <rect x="146" y="190" width="18" height="4" rx="2" fill="#5a5a66"/><rect x="205" y="190" width="18" height="4" rx="2" fill="#5a5a66"/>
+        </g>
+
+        <!-- CARDIO: esteiras com corredores -->
+        <g class="zart" data-z="z2">
+          <g id="tread1">
+            <rect x="262" y="92" width="100" height="10" rx="5" fill="#5a5a66"/>
+            <line class="belt" x1="266" y1="91" x2="356" y2="91" stroke="#e3121c" stroke-width="2"/>
+            <rect x="268" y="102" width="6" height="8" fill="#5a5a66"/><rect x="348" y="102" width="6" height="8" fill="#5a5a66"/>
+            <line x1="352" y1="92" x2="364" y2="46" stroke="#7a7a86" stroke-width="5" stroke-linecap="round"/>
+            <line x1="360" y1="56" x2="330" y2="56" stroke="#7a7a86" stroke-width="3" stroke-linecap="round"/>
+            <rect x="352" y="36" width="30" height="12" rx="3" fill="#7a7a86"/><rect x="357" y="39" width="12" height="6" rx="1" fill="#e3121c" class="blink"/>
+            <circle cx="305" cy="42" r="6" fill="#d8d8de"/>
+            <line x1="305" y1="48" x2="302" y2="70" stroke="#d8d8de" stroke-width="4" stroke-linecap="round"/>
+            <line class="leg" x1="302" y1="70" x2="302" y2="90" stroke="#d8d8de" stroke-width="4" stroke-linecap="round" style="transform-origin:302px 70px"/>
+            <line class="leg b" x1="302" y1="70" x2="302" y2="90" stroke="#b0b0b8" stroke-width="4" stroke-linecap="round" style="transform-origin:302px 70px"/>
+            <line class="leg b" x1="304" y1="52" x2="304" y2="66" stroke="#d8d8de" stroke-width="3" stroke-linecap="round" style="transform-origin:304px 52px"/>
+            <line class="leg" x1="304" y1="52" x2="304" y2="66" stroke="#b0b0b8" stroke-width="3" stroke-linecap="round" style="transform-origin:304px 52px"/>
+          </g>
+          <use href="#tread1" y="88" class="lag"/>
+        </g>
+
+        <!-- FUNCIONAL: sacos de pancada e kettlebell -->
+        <g class="zart" data-z="z3">
+          <rect x="20" y="250" width="170" height="5" rx="2" fill="#5a5a66"/>
+          <g class="zbag" style="transform-origin:60px 255px">
+            <line x1="60" y1="255" x2="60" y2="266" stroke="#7a7a86" stroke-width="2"/>
+            <rect x="46" y="266" width="28" height="58" rx="12" fill="#e3121c"/>
+            <rect x="46" y="280" width="28" height="4" fill="#000" opacity=".3"/><rect x="46" y="308" width="28" height="4" fill="#000" opacity=".3"/>
+          </g>
+          <g class="zbag" style="transform-origin:120px 255px;animation-delay:-.8s">
+            <line x1="120" y1="255" x2="120" y2="266" stroke="#7a7a86" stroke-width="2"/>
+            <rect x="106" y="266" width="28" height="58" rx="12" fill="#e3121c"/>
+            <rect x="106" y="280" width="28" height="4" fill="#000" opacity=".3"/><rect x="106" y="308" width="28" height="4" fill="#000" opacity=".3"/>
+          </g>
+          <path d="M163 318a9 9 0 0 1 18 0" fill="none" stroke="#7a7a86" stroke-width="4"/>
+          <circle cx="172" cy="330" r="11" fill="#7a7a86"/>
+        </g>
+
+        <!-- APP: celular com ficha de treino -->
+        <g class="zart" data-z="z4">
+          <rect x="318" y="252" width="58" height="102" rx="10" fill="#111115" stroke="#7a7a86" stroke-width="3"/>
+          <rect x="338" y="257" width="18" height="3" rx="1.5" fill="#7a7a86"/>
+          <text x="326" y="276" font-family="Anton,Impact,sans-serif" font-size="9" fill="#e3121c">TREINO A</text>
+          <rect x="326" y="282" width="42" height="5" rx="2.5" fill="#26262d"/>
+          <rect class="zprog" x="326" y="282" width="42" height="5" rx="2.5" fill="#e3121c"/>
+          <g fill="#5a5a66">
+            <circle cx="330" cy="298" r="3" fill="#30d158"/><rect x="337" y="296" width="30" height="4" rx="2"/>
+            <circle cx="330" cy="310" r="3" fill="#30d158"/><rect x="337" y="308" width="24" height="4" rx="2"/>
+            <circle cx="330" cy="322" r="3"/><rect x="337" y="320" width="28" height="4" rx="2"/>
+            <circle cx="330" cy="334" r="3"/><rect x="337" y="332" width="20" height="4" rx="2"/>
+          </g>
+          <g class="znote">
+            <rect x="226" y="262" width="82" height="26" rx="8" fill="#26262d"/>
+            <circle cx="239" cy="275" r="6" fill="#e3121c"/>
+            <text x="250" y="279" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="#f3f3f1">Treino ✓</text>
+          </g>
+        </g>
+
+        <text class="zlabel" x="22" y="218">Musculação</text>
+        <text class="zlabel" x="262" y="218">Cardio</text>
+        <text class="zlabel" x="22" y="358">Funcional</text>
+        <text class="zlabel" x="222" y="358">App</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="horarios">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="num">03 — Informações</div>
+        <h2 class="display">Horários &amp; <span class="acc">app</span></h2>
+      </div>
+      <p>Segunda a sábado, com treino orientado. Consulte planos e valores pelo WhatsApp.</p>
+    </div>
+    <div class="hours">
+      <div class="card reveal">
+        <div class="clock">
+          <svg viewBox="0 0 140 140" aria-hidden="true">
+            <circle cx="70" cy="70" r="64" fill="none" stroke="#26262d" stroke-width="6"/>
+            <circle cx="70" cy="70" r="64" fill="none" stroke="#e3121c" stroke-width="6" stroke-linecap="round" stroke-dasharray="402" stroke-dashoffset="402" transform="rotate(-90 70 70)" id="clockArc"/>
+            <g id="ticks"></g>
+            <line class="hand" id="hH" x1="70" y1="70" x2="70" y2="38" stroke="#f3f3f1" stroke-width="5" stroke-linecap="round"/>
+            <line class="hand" id="hM" x1="70" y1="70" x2="70" y2="24" stroke="#f3f3f1" stroke-width="3" stroke-linecap="round"/>
+            <line class="hand" id="hS" x1="70" y1="78" x2="70" y2="20" stroke="#e3121c" stroke-width="1.5"/>
+            <circle cx="70" cy="70" r="5" fill="#e3121c"/>
+          </svg>
+          <div>
+            <div class="open-badge" id="openBadge"><i></i><span>Aberto agora</span></div>
+            <h3>Horário de funcionamento</h3>
+            <ul class="sched" id="sched">
+              <li data-days="1,2,3,4,5" data-open="6" data-close="22"><b>Seg a Sex</b><span>06h às 22h</span></li>
+              <li data-days="6" data-open="8" data-close="14"><b>Sábado e feriado</b><span>08h às 14h</span></li>
+              <li data-days="0" class="closed"><b>Domingo</b><span>Fechado</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="card app-card reveal">
+        <div style="max-width:60%;position:relative;z-index:1">
+          <h3>Seu treino no bolso</h3>
+          <p>Alunos Body Space acompanham ficha de treino e evolução pelo aplicativo. Peça seu acesso na recepção.</p>
+        </div>
+        <div class="phone" aria-hidden="true"><i></i><i></i><div class="prog"></div><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="num">04 — Contato</div>
+        <h2 class="display">Vem pra <span class="acc">Body Space</span></h2>
+      </div>
+      <p>Estamos em Itapevi. Passe para conhecer a estrutura ou fale com a gente.</p>
+    </div>
+    <div class="contact">
+      <a class="cbox reveal" href="#localizacao">
+        <small>Endereço</small>
+        <strong>Av. Carolina de Abreu Pinheiro Paulino, 158</strong>
+        <span>Itapevi · SP · 06654-140</span>
+      </a>
+      <a class="cbox reveal" href="https://api.whatsapp.com/send/?phone=5511992818974" target="_blank" rel="noopener">
+        <small>WhatsApp</small>
+        <strong>(11) 99281-8974</strong>
+        <span>Planos, matrículas e horários</span>
+      </a>
+      <a class="cbox reveal" href="mailto:bodyspace.itapevi@gmail.com">
+        <small>E-mail</small>
+        <strong>bodyspace.itapevi@gmail.com</strong>
+        <span>Respondemos em horário comercial</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <svg class="final-mark" aria-hidden="true"><use href="#bs-mark"/></svg>
+    <h2 class="display">
+      <span class="wave">B</span><span class="wave">o</span><span class="wave">r</span><span class="wave">a</span>
+      <span class="wave">t</span><span class="wave">r</span><span class="wave">e</span>inar?
+    </h2>
+    <p>Sua primeira visita é o primeiro rep. A gente cuida do resto.</p>
+    <a class="btn" href="https://api.whatsapp.com/send/?phone=5511992818974" target="_blank" rel="noopener">Quero começar →</a>
+  </div>
+</section>
+
+<section id="localizacao" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="num">05 — Localização</div>
+        <h2 class="display">Como <span class="acc">chegar</span></h2>
+      </div>
+      <p>Fácil acesso em Itapevi. Abra no mapa e trace sua rota até a Body Space.</p>
+    </div>
+    <div class="loc-grid">
+      <div class="loc-card reveal">
+        <svg class="pin" viewBox="0 0 120 120" aria-hidden="true">
+          <ellipse class="rip" cx="60" cy="100" rx="30" ry="9"/>
+          <ellipse class="rip r2" cx="60" cy="100" rx="30" ry="9"/>
+          <g class="drop">
+            <path d="M60 96C60 96 30 66 30 44a30 30 0 0 1 60 0c0 22-30 52-30 52Z" fill="#e3121c"/>
+            <circle cx="60" cy="44" r="12" fill="#0b0b0d"/>
+          </g>
+        </svg>
+        <div>
+          <small>Endereço</small>
+          <strong>Av. Carolina de Abreu Pinheiro Paulino, 158</strong>
+          <p style="color:var(--mut);margin-top:6px">Itapevi · SP</p>
+        </div>
+        <div class="btns">
+          <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Avenida%20Carolina%20de%20Abreu%20Pinheiro%20Paulino%2C%20158%2C%20Itapevi%2C%20SP" target="_blank" rel="noopener">Traçar rota →</a>
+          <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Avenida%20Carolina%20de%20Abreu%20Pinheiro%20Paulino%2C%20158%2C%20Itapevi%2C%20SP" target="_blank" rel="noopener">Abrir no mapa</a>
+        </div>
+      </div>
+      <div class="map-wrap reveal">
+        <!-- mapa ilustrado (aparece enquanto o Google Maps carrega ou se estiver bloqueado) -->
+        <svg class="fallback" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="600" height="420" fill="#141418"/>
+          <g stroke="#23232b" stroke-width="18" fill="none">
+            <path d="M-20 120 L620 160"/><path d="M-20 300 L620 260"/><path d="M140 -20 L180 440"/><path d="M460 -20 L420 440"/>
+          </g>
+          <path d="M-20 215 C150 200 300 230 620 200" stroke="#3a070b" stroke-width="30" fill="none"/>
+          <path d="M-20 215 C150 200 300 230 620 200" stroke="#e3121c" stroke-width="3" stroke-dasharray="14 12" fill="none" class="belt"/>
+          <g transform="translate(300 214)">
+            <circle r="40" fill="none" stroke="#e3121c" stroke-width="2" class="rip" style="transform-box:fill-box"/>
+            <circle r="10" fill="#e3121c"/><circle r="4" fill="#fff"/>
+          </g>
+          <text x="300" y="275" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="20" fill="#f3f3f1" letter-spacing="2">BODY SPACE</text>
+        </svg>
+        <iframe loading="lazy" title="Mapa: Academia Body Space" src="https://maps.google.com/maps?q=Avenida%20Carolina%20de%20Abreu%20Pinheiro%20Paulino%2C%20158%2C%20Itapevi%2C%20SP&z=16&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span style="display:flex;align-items:center;gap:10px"><svg width="44" height="26" aria-hidden="true"><use href="#bs-mark"/></svg>© <span id="yr"></span> Academia Body Space · Itapevi - SP</span>
+    <div class="soc">
+      <a href="https://www.instagram.com/bodyspace_oficial" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/academiabodyspace" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://api.whatsapp.com/send/?phone=5511992818974" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://api.whatsapp.com/send/?phone=5511992818974" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3Z"/></svg>
+</a>
+
+<script>
+// Marquee
+const words=["Musculação","Cardio","Funcional","Todas as idades","Itapevi","Body Space","Força","Saúde"];
+for(const id of["mq1","mq2"]){const el=document.getElementById(id);const html=words.map(w=>`<span>${w}</span>`).join("");el.innerHTML=html+html;}
+
+// Nav background
+const nav=document.getElementById("nav");
+addEventListener("scroll",()=>nav.classList.toggle("solid",scrollY>40),{passive:true});
+
+// Reveal on scroll + counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  e.target.classList.add("in");
+  e.target.querySelectorAll("[data-count]").forEach(countUp);
+  io.unobserve(e.target);
+}),{threshold:.18});
+document.querySelectorAll(".reveal").forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+"ms";io.observe(el)});
+function countUp(el){const t=+el.dataset.count,d=1600,s=performance.now();
+  (function f(n){const p=Math.min((n-s)/d,1),v=Math.round(t*(1-Math.pow(1-p,4)));el.textContent=v.toLocaleString("pt-BR");if(p<1)requestAnimationFrame(f)})(s)}
+
+// Rep counter synced with barbell
+let rep=1;const repTxt=document.getElementById("repTxt");
+setInterval(()=>{rep=rep%12+1;repTxt.textContent="REP "+String(rep).padStart(2,"0")},2600);
+
+// Floor plan highlight: cycle + hover
+const items=[...document.querySelectorAll("#featList li")];let zi=0,hover=false;
+function setZone(id){document.querySelectorAll(".zone").forEach(z=>z.classList.toggle("on",z.id===id));document.querySelectorAll(".zart").forEach(z=>z.classList.toggle("on",z.dataset.z===id));items.forEach(li=>li.style.color=li.dataset.zone===id?"var(--txt)":"")}
+items.forEach(li=>{li.addEventListener("mouseenter",()=>{hover=true;setZone(li.dataset.zone)});li.addEventListener("mouseleave",()=>hover=false)});
+setZone("z1");setInterval(()=>{if(hover)return;zi=(zi+1)%items.length;setZone(items[zi].dataset.zone)},2200);
+
+// Live clock
+const ticks=document.getElementById("ticks");
+for(let i=0;i<12;i++){const a=i*30*Math.PI/180;ticks.insertAdjacentHTML("beforeend",`<line x1="${70+50*Math.sin(a)}" y1="${70-50*Math.cos(a)}" x2="${70+56*Math.sin(a)}" y2="${70-56*Math.cos(a)}" stroke="#55555f" stroke-width="2"/>`)}
+function tick(){const d=new Date(),s=d.getSeconds()+d.getMilliseconds()/1000,m=d.getMinutes()+s/60,h=d.getHours()%12+m/60;
+  hS.style.transform=`rotate(${s*6}deg)`;hM.style.transform=`rotate(${m*6}deg)`;hH.style.transform=`rotate(${h*30}deg)`;
+  clockArc.style.strokeDashoffset=402-402*(s/60);requestAnimationFrame(tick)}tick();
+
+// Horário: destaca o dia de hoje e mostra aberto/fechado (horário de Brasília)
+function updateOpen(){
+  const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",weekday:"short",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  const day=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.weekday),h=+p.hour+(+p.minute)/60;
+  let open=false;
+  document.querySelectorAll("#sched li").forEach(li=>{
+    const isToday=li.dataset.days.split(",").map(Number).includes(day);
+    li.classList.toggle("today",isToday);
+    if(isToday&&li.dataset.open) open=h>=+li.dataset.open&&h<+li.dataset.close;
+  });
+  const b=document.getElementById("openBadge");
+  b.classList.toggle("off",!open);b.querySelector("span").textContent=open?"Aberto agora":"Fechado agora";
+}
+updateOpen();setInterval(updateOpen,60000);
+
+document.getElementById("yr").textContent=new Date().getFullYear();
+
+// Hero particles (chalk dust / energy)
+const cv=document.getElementById("particles"),cx=cv.getContext("2d");let P=[],W,H;
+function rs(){W=cv.width=cv.offsetWidth*devicePixelRatio;H=cv.height=cv.offsetHeight*devicePixelRatio;
+  P=Array.from({length:Math.min(90,W/18)},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.8+.4)*devicePixelRatio,v:(Math.random()*.4+.15)*devicePixelRatio,o:Math.random()*.5+.15}))}
+rs();addEventListener("resize",rs);
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+(function draw(){cx.clearRect(0,0,W,H);
+  for(const p of P){p.y-=p.v;p.x+=Math.sin(p.y/60)*.3;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}
+    cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fillStyle=`rgba(255,${40+p.r*20|0},${40+p.r*20|0},${p.o})`;cx.fill()}
+  if(!reduce)requestAnimationFrame(draw)})();
+</script>
+</body>
+</html>
